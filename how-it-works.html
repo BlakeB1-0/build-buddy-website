@@ -13,231 +13,6 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        /* Styles for the How It Works page only */
-
-        .how-intro {
-            text-align: center;
-            padding: 90px 20px 50px;
-            background: #f5f2ec;
-        }
-
-        .how-intro h1 {
-            font-size: clamp(32px, 4vw, 48px);
-            color: #172916;
-            margin: 0 0 20px;
-        }
-
-        .how-intro p {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 18px;
-            line-height: 1.7;
-            color: #555;
-        }
-
-        /* Three-column card layout */
-
-        .how-steps {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 26px;
-            max-width: 1380px;
-            margin: 0 auto;
-            padding: 55px 30px;
-            box-sizing: border-box;
-        }
-
-        /* Flip card container */
-
-        .flip-card {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            height: 310px;
-            padding: 0;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            perspective: 1200px;
-            text-align: left;
-            font-family: inherit;
-            color: inherit;
-            box-sizing: border-box;
-        }
-
-        .flip-card-inner {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.7s ease;
-            transform-style: preserve-3d;
-        }
-
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        /* Both sides of each card */
-
-        .flip-card-front,
-        .flip-card-back {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            height: 100%;
-            padding: 25px;
-            box-sizing: border-box;
-            border: 1px solid #e5e1d9;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            overflow: hidden;
-        }
-
-        .flip-card-front {
-            background: #fff;
-        }
-
-        .flip-card-back {
-            background: #f0f1eb;
-            transform: rotateY(180deg);
-            align-items: center;
-            text-align: center;
-        }
-
-        /* Card text */
-
-        .flip-card .step-number {
-            display: block;
-            font-size: 36px;
-            font-weight: 800;
-            line-height: 1.2;
-            color: #344b2d;
-            margin: 0 0 18px;
-        }
-
-        .flip-card .card-heading {
-            display: block;
-            font-size: 21px;
-            font-weight: 700;
-            line-height: 1.35;
-            color: #172916;
-            margin: 0 0 14px;
-        }
-
-        .flip-card .card-description {
-            display: block;
-            font-size: 15px;
-            line-height: 1.7;
-            color: #555;
-        }
-
-        .flip-card .flip-hint {
-            display: block;
-            margin-top: auto;
-            padding-top: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #344b2d;
-        }
-
-        /* Images stay inside their cards */
-
-        .flip-card-back img {
-            display: block;
-            width: 100%;
-            height: 190px;
-            max-width: 100%;
-            min-height: 0;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-
-        .flip-card .prompt-example {
-            display: block;
-            font-size: 15px;
-            line-height: 1.6;
-            font-style: italic;
-            color: #344b2d;
-            overflow-y: auto;
-        }
-
-        .flip-card:focus-visible {
-            outline: 3px solid #344b2d;
-            outline-offset: 4px;
-            border-radius: 16px;
-        }
-
-        /* Bottom section */
-
-        .how-bottom {
-            text-align: center;
-            padding: 60px 20px;
-            background: #f5f2ec;
-        }
-
-        .how-bottom h2 {
-            color: #172916;
-            font-size: 30px;
-            margin: 0 0 15px;
-        }
-
-        .how-bottom p {
-            color: #555;
-            margin-bottom: 25px;
-        }
-
-        .how-button {
-            display: inline-block;
-            background: #344b2d;
-            color: white;
-            padding: 14px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .how-button:hover {
-            background: #172916;
-        }
-
-        /* Tablet layout */
-
-        @media (max-width: 950px) {
-            .how-steps {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        /* Mobile layout */
-
-        @media (max-width: 600px) {
-            .how-intro {
-                padding: 55px 20px 35px;
-            }
-
-            .how-steps {
-                grid-template-columns: 1fr;
-                padding: 30px 18px;
-                gap: 20px;
-            }
-
-            .flip-card {
-                height: 320px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .flip-card-inner {
-                transition: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -260,7 +35,7 @@
                 <div class="menu-panel">
                     <a href="index.html">Home</a>
                     <a href="how-it-works.html">How It Works</a>
-                    <a href="about.html">Examples</a>
+                    <a href="about.html">About Us</a>
                     <a href="plans.html">Plans</a>
                     <a href="get-the-app.html">Get the App</a>
                 </div>
@@ -300,7 +75,7 @@
                 How It Works
             </a>
 
-            <a href="about.html">Examples</a>
+            <a href="about.html">About Us</a>
 
             <a href="plans.html">Plans</a>
 
@@ -541,7 +316,7 @@
                         <span class="step-number">05</span>
 
                         <span class="card-heading">
-                            Find Materials & Tools
+                            Find Materials &amp; Tools
                         </span>
 
                         <span class="card-description">
@@ -559,7 +334,7 @@
                     <span class="flip-card-back">
 
                         <span class="card-heading">
-                            Materials & Estimated Costs
+                            Materials &amp; Estimated Costs
                         </span>
 
                         <img src="images/materials-cost.png"
@@ -577,7 +352,51 @@
 
         </section>
 
-        <!-- BOTTOM SECTION -->
+        
+
+<section class="project-video-section">
+
+    <p class="video-eyebrow">
+        See Build Buddy in Action
+    </p>
+
+    <h2>From Inspiration to Reality.</h2>
+
+    <p class="video-description">
+        Imagine transforming your home with the confidence
+        of knowing exactly what to do next. Build Buddy
+        helps guide you through your renovation, from the
+        initial idea to the finishing touches.
+    </p>
+
+    <div class="project-video-wrapper">
+
+        <video autoplay
+               muted
+               loop
+               playsinline
+               controls
+               aria-label="AI-generated kitchen renovation timelapse">
+
+            <source src="videos/kitchen-timelapse.mp4"
+                    type="video/mp4">
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+    </div>
+
+    <p class="video-caption">
+        Dream it. Plan it. Build it.
+    </p>
+
+    <p class="video-disclaimer">
+        AI-generated renovation demonstration.
+    </p>
+
+</section>
+
 
         <section class="how-bottom">
 
@@ -589,7 +408,7 @@
             </p>
 
             <a href="about.html" class="how-button">
-                View Project Examples
+                Read Our Story
             </a>
 
         </section>

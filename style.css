@@ -1,4 +1,4 @@
-/* Build Buddy | CIS 300 — shared external stylesheet */
+/* Build Buddy */
 :root { --green:#344b2d; --ink:#172016; --cream:#f5f2ec; --paper:#faf9f6; }
 * { box-sizing:border-box; }
 body { margin:0; background:#e8e4dc; color:#161916; font-family:Arial,Helvetica,sans-serif; }
@@ -212,5 +212,1366 @@ footer p { margin:0; }
 
     .how-hero h1 {
         font-size: 32px;
+    }
+}
+
+/* INTERACTIVE FLIP CARDS */
+
+.flip-card {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 100%;
+    height: 290px;
+    cursor: pointer;
+    perspective: 1200px;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+}
+
+.flip-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #e5e1d9;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.flip-card-front {
+    background: white;
+}
+
+.flip-card-back {
+    background: #f0f1eb;
+    transform: rotateY(180deg);
+    align-items: center;
+    text-align: center;
+}
+
+.card-heading {
+    display: block;
+    font-size: 21px;
+    font-weight: 700;
+    color: #172916;
+    margin: 12px 0;
+}
+
+.card-description {
+    display: block;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.flip-card-back img {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.prompt-example {
+    display: block;
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #344b2d;
+    overflow-y: auto;
+}
+
+.flip-hint {
+    display: block;
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344b2d;
+}
+
+.flip-card:focus-visible {
+    outline: 3px solid #344b2d;
+    outline-offset: 4px;
+    border-radius: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-card-inner {
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .flip-card {
+        height: 320px;
+    }
+}
+
+
+.pricing-page {
+    background: #faf9f6;
+    color: #172916;
+}
+
+/* PAGE INTRODUCTION */
+
+.pricing-hero {
+    background: #f5f2ec;
+    text-align: center;
+    padding: 80px 25px 65px;
+}
+
+.pricing-hero .pricing-eyebrow {
+    color: #55704d;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.pricing-hero h1 {
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.15;
+    color: #172916;
+    margin: 0 0 22px;
+}
+
+.pricing-hero p {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #626b5e;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* PRICING CARD GRID */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 65px 35px;
+    box-sizing: border-box;
+}
+
+/* INDIVIDUAL PRICING CARDS */
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e1e5dd;
+    border-radius: 18px;
+    padding: 32px 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.pricing-card h2 {
+    color: #263e24;
+    font-size: 24px;
+    margin: 0 0 20px;
+}
+
+.pricing-card .pricing-amount {
+    color: #172916;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0 0 10px;
+}
+
+.pricing-card .pricing-period {
+    color: #687363;
+    font-size: 15px;
+    margin: 0 0 25px;
+}
+
+.pricing-card .pricing-description {
+    color: #52634e;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 25px;
+}
+
+/* PLAN FEATURES */
+
+.pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+}
+
+.pricing-features li {
+    position: relative;
+    padding-left: 23px;
+    margin-bottom: 15px;
+    color: #52634e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pricing-features li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: #55704d;
+    font-weight: 700;
+}
+
+/* PRICING BUTTONS */
+
+.pricing-card .pricing-button {
+    display: block;
+    margin-top: auto;
+    padding: 14px 15px;
+    background: #344b2d;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.pricing-card .pricing-button:hover {
+    background: #213923;
+}
+
+/* FEATURED YEARLY PLAN */
+
+.pricing-card.pricing-featured {
+    background: #263e24;
+    border-color: #263e24;
+    color: #ffffff;
+}
+
+.pricing-featured h2,
+.pricing-featured .pricing-amount {
+    color: #ffffff;
+}
+
+.pricing-featured .pricing-period,
+.pricing-featured .pricing-description,
+.pricing-featured .pricing-features li,
+.pricing-featured .pricing-features li::before {
+    color: #e0e9dd;
+}
+
+.pricing-featured .pricing-button {
+    background: #ffffff;
+    color: #263e24;
+}
+
+.pricing-featured .pricing-button:hover {
+    background: #dfe7d8;
+    color: #263e24;
+}
+
+.pricing-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e3ebdb;
+    color: #263e24;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* PLAN COMPARISON TABLE */
+
+.pricing-comparison {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 35px 75px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.pricing-comparison h2 {
+    color: #172916;
+    font-size: clamp(28px, 3vw, 38px);
+    margin: 0 0 15px;
+}
+
+.pricing-comparison p {
+    color: #626b5e;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+.pricing-table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #dce3d8;
+}
+
+.pricing-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 15px;
+}
+
+.pricing-table caption {
+    padding: 18px;
+    background: #eef0e8;
+    color: #263e24;
+    font-weight: 700;
+    text-align: left;
+}
+
+.pricing-table thead th {
+    background: #263e24;
+    color: #ffffff;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.pricing-table tbody th {
+    text-align: left;
+    color: #263e24;
+    font-weight: 600;
+}
+
+.pricing-table tbody th,
+.pricing-table tbody td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #e1e5dd;
+}
+
+.pricing-table tbody td {
+    text-align: center;
+    color: #52634e;
+}
+
+.pricing-table tbody tr:nth-child(even) {
+    background: #f5f7f2;
+}
+
+.pricing-table tbody tr:hover {
+    background: #eaf0e5;
+}
+
+.pricing-comparison .pricing-note {
+    margin-top: 20px;
+    color: #687363;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* CLOSING SECTION */
+
+.pricing-closing {
+    background: #213923;
+    color: #ffffff;
+    padding: 75px 25px;
+    text-align: center;
+}
+
+.pricing-closing h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 22px;
+}
+
+.pricing-closing p {
+    color: #e0e9dd;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.pricing-closing-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background: #f5f2ec;
+    color: #213923;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.pricing-closing-button:hover {
+    background: #dfe7d8;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 25px;
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .pricing-hero {
+        padding: 55px 20px 40px;
+    }
+
+    .pricing-hero p {
+        font-size: 16px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        gap: 35px;
+    }
+
+    .pricing-card {
+        padding: 30px 25px;
+    }
+
+    .pricing-comparison {
+        padding: 20px 20px 50px;
+    }
+
+    .pricing-closing {
+        padding: 50px 20px;
+    }
+
+}
+
+
+.app-page {
+    background: #faf9f6;
+    color: #172916;
+}
+
+/* PAGE INTRODUCTION */
+
+.app-hero {
+    background: #f5f2ec;
+    text-align: center;
+    padding: 80px 25px 65px;
+}
+
+.app-hero .app-eyebrow {
+    color: #55704d;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.app-hero h1 {
+    color: #172916;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.15;
+    margin: 0 0 22px;
+}
+
+.app-hero p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #626b5e;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* TWO COLUMN PAGE LAYOUT */
+
+.app-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr)
+                           minmax(0, 1.1fr);
+    align-items: start;
+    gap: 65px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 75px 35px;
+    box-sizing: border-box;
+}
+
+/* APP INFORMATION */
+
+.app-information {
+    min-width: 0;
+}
+
+.app-information h2 {
+    color: #172916;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.25;
+    margin: 0 0 25px;
+}
+
+.app-information p {
+    color: #52634e;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0 0 25px;
+}
+
+.app-information a {
+    color: #344b2d;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.app-information a:hover {
+    color: #172916;
+}
+
+/* APP PREVIEW IMAGE */
+
+.app-information .app-preview {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 480px;
+    object-fit: contain;
+    margin: 30px auto;
+}
+
+/* APP BENEFITS */
+
+.app-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.app-benefits li {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 20px;
+    color: #52634e;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.app-benefits li::before {
+    content: "\2713";
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #55704d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* REGISTRATION FORM CARD */
+
+.app-form-card {
+    background: #ffffff;
+    border: 1px solid #e1e5dd;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.app-form-card h2 {
+    color: #172916;
+    font-size: 32px;
+    margin: 0 0 15px;
+}
+
+.app-form-card p {
+    color: #52634e;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+/* FORM LAYOUT */
+
+.app-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    width: 100%;
+    margin: 0;
+}
+
+.app-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.app-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.app-form-field label {
+    color: #263e24;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* FORM INPUTS */
+
+.app-form input[type="text"],
+.app-form input[type="email"],
+.app-form select,
+.app-form textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #d4dcd0;
+    border-radius: 8px;
+    background: #fafbf9;
+    color: #263e24;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.app-form input::placeholder,
+.app-form textarea::placeholder {
+    color: #737b70;
+}
+
+.app-form input:focus,
+.app-form select:focus,
+.app-form textarea:focus {
+    outline: 2px solid #55704d;
+    outline-offset: 2px;
+    border-color: #55704d;
+}
+
+.app-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* EMAIL UPDATES CHECKBOX */
+
+.app-form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.app-form-checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: #344b2d;
+    cursor: pointer;
+}
+
+.app-form-checkbox label {
+    color: #52634e;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+
+.app-form .app-submit {
+    display: block;
+    width: 100%;
+    padding: 17px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #344b2d;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.app-form .app-submit:hover {
+    background: #213923;
+}
+
+.app-form .app-submit:focus-visible {
+    outline: 3px solid #55704d;
+    outline-offset: 4px;
+}
+
+.app-form .app-form-note {
+    color: #626b5e;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0;
+}
+
+/* FORM CONFIRMATION MESSAGE */
+
+.app-form .app-form-message {
+    background: #e8efe3;
+    border: 1px solid #c9d9c2;
+    border-radius: 8px;
+    color: #263e24;
+    padding: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+.app-form-message[hidden] {
+    display: none;
+}
+
+/* CONTACT SECTION */
+
+.app-contact {
+    background: #213923;
+    color: #ffffff;
+    text-align: center;
+    padding: 75px 25px;
+}
+
+.app-contact h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 20px;
+}
+
+.app-contact p {
+    color: #e0e9dd;
+    max-width: 750px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.app-contact-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background: #f5f2ec;
+    color: #213923;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.app-contact-button:hover {
+    background: #dfe7d8;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .app-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 50px 25px;
+    }
+
+    .app-information {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .app-form-card {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .app-hero {
+        padding: 55px 20px 40px;
+    }
+
+    .app-hero p {
+        font-size: 16px;
+    }
+
+    .app-content {
+        padding: 40px 20px;
+    }
+
+    .app-form-card {
+        padding: 25px 20px;
+    }
+
+    .app-form-row {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .app-information .app-preview {
+        height: 380px;
+    }
+
+    .app-contact {
+        padding: 50px 20px;
+    }
+
+}
+
+
+
+.project-video-section {
+    background: #f5f2ec;
+    padding: 75px 25px;
+    text-align: center;
+}
+
+.video-eyebrow {
+    color: #55704d;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+}
+
+.project-video-section h2 {
+    color: #172916;
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 0 0 22px;
+}
+
+.video-description {
+    max-width: 780px;
+    margin: 0 auto 35px;
+    color: #52634e;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.project-video-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #172916;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.project-video-wrapper video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.video-caption {
+    color: #263e24;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 25px 0 10px;
+}
+
+.video-disclaimer {
+    color: #626b5e;
+    font-size: 12px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+
+    .project-video-section {
+        padding: 45px 20px;
+    }
+
+    .video-description {
+        font-size: 16px;
+    }
+
+    .project-video-wrapper {
+        border-radius: 10px;
+    }
+
+}
+
+/* ===== how-it-works.html : migrated page styles ===== */
+/* Styles for the How It Works page only */
+
+.how-intro {
+    text-align: center;
+    padding: 90px 20px 50px;
+    background: #f5f2ec;
+}
+
+.how-intro h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    color: #172916;
+    margin: 0 0 20px;
+}
+
+.how-intro p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* Three-column card layout */
+
+.how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 55px 30px;
+    box-sizing: border-box;
+}
+
+/* Flip card container */
+
+.flip-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 310px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1200px;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    box-sizing: border-box;
+}
+
+.flip-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Both sides of each card */
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    border: 1px solid #e5e1d9;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.flip-card-front {
+    background: #fff;
+}
+
+.flip-card-back {
+    background: #f0f1eb;
+    transform: rotateY(180deg);
+    align-items: center;
+    text-align: center;
+}
+
+/* Card text */
+
+.flip-card .step-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #344b2d;
+    margin: 0 0 18px;
+}
+
+.flip-card .card-heading {
+    display: block;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #172916;
+    margin: 0 0 14px;
+}
+
+.flip-card .card-description {
+    display: block;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.flip-card .flip-hint {
+    display: block;
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344b2d;
+}
+
+/* Images stay inside their cards */
+
+.flip-card-back img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    max-width: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.flip-card .prompt-example {
+    display: block;
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #344b2d;
+    overflow-y: auto;
+}
+
+.flip-card:focus-visible {
+    outline: 3px solid #344b2d;
+    outline-offset: 4px;
+    border-radius: 16px;
+}
+
+/* Bottom section */
+
+.how-bottom {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f5f2ec;
+}
+
+.how-bottom h2 {
+    color: #172916;
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+.how-bottom p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.how-button {
+    display: inline-block;
+    background: #344b2d;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.how-button:hover {
+    background: #172916;
+}
+
+/* Tablet layout */
+
+@media (max-width: 950px) {
+    .how-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .how-intro {
+        padding: 55px 20px 35px;
+    }
+
+    .how-steps {
+        grid-template-columns: 1fr;
+        padding: 30px 18px;
+        gap: 20px;
+    }
+
+    .flip-card {
+        height: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-card-inner {
+        transition: none;
+    }
+}
+
+/* ===== about.html : migrated page styles ===== */
+/* ABOUT US PAGE STYLES */
+
+.about-page {
+    background: #faf9f6;
+    color: #172916;
+}
+
+.about-hero {
+    background: #f5f2ec;
+    text-align: center;
+    padding: 80px 20px 65px;
+}
+
+.about-eyebrow {
+    color: #55704d;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.about-hero h1 {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.15;
+}
+
+.about-hero p {
+    color: #626b5e;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* STORY LAYOUT */
+
+.about-story {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 80px 35px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr)
+                           minmax(0, 1.15fr);
+    gap: 65px;
+    align-items: start;
+    box-sizing: border-box;
+}
+
+.mara-photo {
+    margin: 0;
+    min-width: 0;
+}
+
+.mara-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 680px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+.mara-photo figcaption {
+    margin-top: 14px;
+    color: #667060;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+}
+
+.story-text {
+    min-width: 0;
+}
+
+.story-text h2 {
+    font-size: clamp(28px, 3vw, 38px);
+    color: #172916;
+    line-height: 1.25;
+    margin: 0 0 25px;
+}
+
+.story-text p,
+.story-continuation p {
+    font-size: 17px;
+    line-height: 1.85;
+    color: #4f584c;
+    margin: 0 0 23px;
+}
+
+.story-text strong,
+.story-continuation strong {
+    color: #263e24;
+}
+
+/* SECOND HALF OF STORY */
+
+.story-continuation {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 30px 80px;
+    box-sizing: border-box;
+}
+
+.story-continuation h2 {
+    color: #172916;
+    font-size: clamp(28px, 3vw, 36px);
+    margin: 0 0 25px;
+}
+
+.story-highlight {
+    border-left: 5px solid #55704d;
+    background: #eef0e8;
+    padding: 25px 30px;
+    border-radius: 0 12px 12px 0;
+    margin: 35px 0;
+}
+
+.story-highlight p {
+    color: #263e24;
+    font-size: 21px;
+    line-height: 1.6;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* CLOSING SECTION */
+
+.about-closing {
+    background: #213923;
+    color: white;
+    text-align: center;
+    padding: 75px 25px;
+}
+
+.about-closing h2 {
+    color: white;
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 0 0 20px;
+}
+
+.about-closing p {
+    color: #e0e9dd;
+    max-width: 750px;
+    margin: 0 auto 30px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.about-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background: #f5f2ec;
+    color: #213923;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.about-button:hover {
+    background: #dfe7d8;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 850px) {
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 50px 25px;
+    }
+
+    .mara-photo {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .mara-photo img {
+        max-height: 600px;
+    }
+
+    .story-continuation {
+        padding: 0 25px 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-hero {
+        padding: 55px 20px 45px;
+    }
+
+    .story-text p,
+    .story-continuation p {
+        font-size: 16px;
+    }
+
+    .story-highlight {
+        padding: 20px;
+    }
+
+    .story-highlight p {
+        font-size: 19px;
     }
 }
